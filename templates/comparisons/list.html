@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Сравнения — Технологии программирования{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Сравнительные таблицы</h1>
+<div class="row g-3">
+    {% for comparison in comparisons %}
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5"><a class="text-decoration-none" href="{% url 'comparisons:detail' comparison.slug %}">{{ comparison.title }}</a></h2>
+                {% if comparison.lead %}<p class="mb-0">{{ comparison.lead }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Сравнений пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

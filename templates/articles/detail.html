@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — Статьи{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'articles:list' %}">Статьи</a></li>
+        <li class="breadcrumb-item active">{{ article.title }}</li>
+    </ol>
+</nav>
+<h1 class="h2">{{ article.title }}</h1>
+<p class="lead text-muted">{{ article.lead }}</p>
+<div class="article-body">
+    {{ article.body_html|safe }}
+</div>
+{% endblock %}

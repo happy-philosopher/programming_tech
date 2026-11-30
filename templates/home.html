@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Технологии программирования — главная{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 rounded-3 bg-light border">
+    <h1 class="display-6 fw-bold">Технологии программирования</h1>
+    <p class="lead mb-0">Словарь простым языком, статьи, шпаргалки и сравнения.
+    В глоссарии уже {{ term_count }} терминов{% if article_count %} и {{ article_count }} статей{% endif %}.</p>
+</div>
+
+{% if term_of_the_day %}
+<div class="card border-primary mb-4">
+    <div class="card-body">
+        <span class="badge bg-primary mb-2">Термин дня</span>
+        <h2 class="h4">
+            <a class="text-decoration-none" href="{% url 'glossary:detail' term_of_the_day.slug %}">
+                {{ term_of_the_day.title }}</a>
+        </h2>
+        {% if term_of_the_day.subtitle %}<div class="text-muted mb-2">{{ term_of_the_day.subtitle }}</div>{% endif %}
+        <p>{{ term_of_the_day.definition }}</p>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'glossary:detail' term_of_the_day.slug %}">Читать полностью</a>
+    </div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Новые термины</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for term in latest_terms %}
+                    <li class="py-1 border-bottom">
+                        <a href="{% url 'glossary:detail' term.slug %}">{{ term.title }}</a>
+                        <span class="text-muted small">— {{ term.get_difficulty_display }}</span>
+                    </li>
+                    {% empty %}
+                    <li class="text-muted">Пока пусто — наполните через админку или запустите seed_demo.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Свежие статьи</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for article in latest_articles %}
+                    <li class="py-1 border-bottom"><a href="{% url 'articles:detail' article.slug %}">{{ article.title }}</a></li>
+                    {% empty %}
+                    <li class="text-muted">Статей пока нет.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Шпаргалки</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for sheet in latest_cheatsheets %}
+                    <li class="py-1 border-bottom"><a href="{% url 'cheatsheets:detail' sheet.slug %}">{{ sheet.title }}</a></li>
+                    {% empty %}
+                    <li class="text-muted">Шпаргалок пока нет.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Сравнения</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for comparison in latest_comparisons %}
+                    <li class="py-1 border-bottom"><a href="{% url 'comparisons:detail' comparison.slug %}">{{ comparison.title }}</a></li>
+                    {% empty %}
+                    <li class="text-muted">Сравнений пока нет.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

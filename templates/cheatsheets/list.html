@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Шпаргалки — Технологии программирования{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Шпаргалки</h1>
+<ul class="list-group w-100 w-md-75">
+    {% for sheet in sheets %}
+    <li class="list-group-item">
+        <a class="text-decoration-none" href="{% url 'cheatsheets:detail' sheet.slug %}">{{ sheet.title }}</a>
+        {% if sheet.intro %}<div class="text-muted small">{{ sheet.intro }}</div>{% endif %}
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">Шпаргалок пока нет.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

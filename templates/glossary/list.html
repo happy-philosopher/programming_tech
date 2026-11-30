@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Глоссарий — Технологии программирования{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Глоссарий терминов и технологий</h1>
+
+<form class="row g-2 mb-4" method="get">
+    <div class="col-md-5">
+        <input type="search" name="q" value="{{ current_query }}" class="form-control"
+               placeholder="Найти термин..." autocomplete="off"
+               hx-get="{% url 'glossary:list' %}"
+               hx-target="#term-grid"
+               hx-trigger="input changed delay:300ms, search"
+               hx-include="closest form">
+    </div>
+    <div class="col-md-4">
+        <select name="category" class="form-select" onchange="this.form.submit()">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+            <option value="{{ category.slug }}" {% if category.slug == current_category %}selected{% endif %}>
+                {{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="difficulty" class="form-select" onchange="this.form.submit()">
+            <option value="">Любой уровень</option>
+            <option value="beginner" {% if current_difficulty == 'beginner' %}selected{% endif %}>Новичок</option>
+            <option value="middle" {% if current_difficulty == 'middle' %}selected{% endif %}>Средний</option>
+            <option value="advanced" {% if current_difficulty == 'advanced' %}selected{% endif %}>Продвинутый</option>
+        </select>
+    </div>
+</form>
+
+<div id="term-grid">
+    {% include "glossary/_grid.html" %}
+</div>
+{% endblock %}

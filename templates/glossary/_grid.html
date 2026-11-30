@@ -1,0 +1,26 @@
+{% if terms %}
+<div class="row g-3">
+    {% for term in terms %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 term-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2 class="h6 mb-1">
+                        <a class="text-decoration-none" href="{% url 'glossary:detail' term.slug %}">{{ term.title }}</a>
+                    </h2>
+                    <span class="badge bg-secondary">{{ term.get_difficulty_display }}</span>
+                </div>
+                {% if term.subtitle %}<div class="text-muted small mb-2">{{ term.subtitle }}</div>{% endif %}
+                <p class="small mb-0">{{ term.definition|truncatewords:25 }}</p>
+            </div>
+            <div class="card-footer bg-white border-0 pb-3">
+                {% if term.category %}<span class="badge bg-light text-dark border">{{ term.category.name }}</span>{% endif %}
+                {% for tag in term.tags.all %}<span class="badge bg-light text-dark border">{{ tag.name }}</span>{% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">Ничего не найдено. Попробуйте другой запрос.</p>
+{% endif %}

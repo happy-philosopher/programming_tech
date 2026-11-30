@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ sheet.title }} — Шпаргалки{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'cheatsheets:list' %}">Шпаргалки</a></li>
+        <li class="breadcrumb-item active">{{ sheet.title }}</li>
+    </ol>
+</nav>
+<h1 class="h2">{{ sheet.title }}</h1>
+{% if sheet.intro %}<p class="lead text-muted">{{ sheet.intro }}</p>{% endif %}
+<div class="article-body">
+    {{ sheet.body_html|safe }}
+</div>
+{% endblock %}

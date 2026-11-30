@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ term.title }} — Глоссарий{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'glossary:list' %}">Глоссарий</a></li>
+        <li class="breadcrumb-item active">{{ term.title }}</li>
+    </ol>
+</nav>
+
+<h1 class="h2 mb-1">{{ term.title }}</h1>
+{% if term.subtitle %}<p class="text-muted lead">{{ term.subtitle }}</p>{% endif %}
+<p>
+    <span class="badge bg-secondary">{{ term.get_difficulty_display }}</span>
+    {% if term.category %}<span class="badge bg-light text-dark border">{{ term.category.name }}</span>{% endif %}
+    {% for tag in term.tags.all %}<span class="badge bg-light text-dark border">{{ tag.name }}</span>{% endfor %}
+</p>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h2 class="h5">Что это такое</h2>
+        <p class="mb-0">{{ term.definition }}</p>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h2 class="h5">Как это работает</h2>
+        <p class="mb-0">{{ term.explanation }}</p>
+    </div>
+</div>
+
+{% if term.analogy %}
+<div class="card mb-3 border-success">
+    <div class="card-body">
+        <h2 class="h5">Простыми словами</h2>
+        <p class="mb-0 fst-italic">{{ term.analogy }}</p>
+    </div>
+</div>
+{% endif %}
+
+{% if term.quiz %}
+<a class="btn btn-primary" href="{% url 'quizzes:term_quiz' term.slug %}">Проверить себя: мини-квиз</a>
+{% endif %}
+{% endblock %}

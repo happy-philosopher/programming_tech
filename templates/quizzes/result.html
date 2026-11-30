@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Результат — {{ quiz.title }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Ваш результат</h1>
+<div class="card mb-4 {% if percent >= 67 %}border-success{% else %}border-warning{% endif %}">
+    <div class="card-body text-center">
+        <p class="display-5 fw-bold mb-1">{{ percent }}%</p>
+        <p class="mb-0 text-muted">Правильных ответов: {{ correct }} из {{ total }}
+        {% if percent == 100 %} — блестяще!{% elif percent >= 67 %} — очень хорошо!{% else %} — стоит перечитать термин{% endif %}</p>
+    </div>
+</div>
+
+{% for detail in details %}
+<div class="card mb-2">
+    <div class="card-body py-2">
+        <strong>{{ forloop.counter }}. {{ detail.question.text }}</strong><br>
+        {% if detail.is_correct %}
+        <span class="text-success">Верно: {{ detail.chosen.text }}</span>
+        {% else %}
+        <span class="text-danger">Ваш ответ: {{ detail.chosen.text|default:"— нет ответа —" }}</span><br>
+        <span class="text-success">Правильно: {{ detail.right_text }}</span>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+<div class="mt-3 d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'quizzes:term_quiz' quiz.term.slug %}">Пройти ещё раз</a>
+    <a class="btn btn-outline-secondary" href="{% url 'glossary:detail' quiz.term.slug %}">К термину {{ quiz.term.title }}</a>
+</div>
+{% endblock %}
