@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Квизы{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">🧪 Квизы</h1>
+<p class="text-muted">Небольшие проверки после чтения термина: три вопроса, результат сразу.</p>
+
+<div class="row g-3">
+    {% for quiz in quizzes %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">{{ quiz.title }}</h2>
+                <p class="text-muted small mb-2">
+                    Термин: {{ quiz.term.title }} · {{ quiz.question_count }} вопроса
+                </p>
+                <a class="btn btn-sm btn-primary" href="{% url 'quizzes:term_quiz' quiz.term.slug %}">Пройти квиз</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'glossary:detail' quiz.term.slug %}">Повторить термин</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-light border">Квизов пока нет. Создайте квиз в админке: «Квизы» → «Добавить»,
+        выберите термин и добавьте вопросы с вариантами ответов.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

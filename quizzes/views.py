@@ -1,6 +1,13 @@
+from django.db.models import Count
 from django.shortcuts import get_object_or_404, render
 
 from .models import Quiz
+
+
+def list_view(request):
+    """Страница раздела «Квизы»: все квизы, отсортированные по термину."""
+    quizzes = Quiz.objects.select_related("term").annotate(question_count=Count("questions")).order_by("term__title")
+    return render(request, "quizzes/list.html", {"quizzes": quizzes})
 
 
 def quiz_view(request, term_slug):

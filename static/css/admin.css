@@ -1,0 +1,29 @@
+/* Увеличенные шрифты для админки Django */
+html, body {
+    font-size: 1.05rem;
+}
+
+#content h1 {
+    font-size: 1.7rem;
+}
+
+h2, h2 a {
+    font-size: 1.35rem;
+}
+
+h3, h3 a {
+    font-size: 1.2rem;
+}
+
+a, p, li, label, th, td, .help, .object-tools a, .submit-row input {
+    font-size: 1rem;
+}
+
+input, select, textarea {
+    font-size: 1rem;
+}
+
+/* Панель поиска и текстовые поля стали просторнее */
+#changelist-search input[type="text"] {
+    padding: 0.3rem 0.5rem;
+}

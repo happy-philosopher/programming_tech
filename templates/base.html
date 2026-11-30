@@ -9,29 +9,54 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
+<nav class="navbar navbar-expand navbar-dark bg-dark">
+    <div class="container-fluid">
         <a class="navbar-brand" href="{% url 'core:home' %}">Технологии программирования</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" href="{% url 'glossary:list' %}">Глоссарий</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'articles:list' %}">Статьи</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'cheatsheets:list' %}">Шпаргалки</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'comparisons:list' %}">Сравнения</a></li>
-            </ul>
-            <span class="navbar-text text-light small">Дневник растёт вместе с вами</span>
+        <div class="navbar-nav">
+            <a class="nav-link" href="/admin/">Админка</a>
         </div>
     </div>
 </nav>
 
-<main class="container py-4">
-    {% block content %}{% endblock %}
-</main>
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 sidebar px-2 px-md-3 py-2">
+            <p class="sidebar-title">Разделы</p>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'core' %}active{% endif %}"
+                       href="{% url 'core:home' %}">🏠 Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'glossary' %}active{% endif %}"
+                       href="{% url 'glossary:list' %}">📖 Глоссарий</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'articles' %}active{% endif %}"
+                       href="{% url 'articles:list' %}">📝 Статьи</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'cheatsheets' %}active{% endif %}"
+                       href="{% url 'cheatsheets:list' %}">📌 Шпаргалки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'comparisons' %}active{% endif %}"
+                       href="{% url 'comparisons:list' %}">⚖️ Сравнения</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'quizzes' %}active{% endif %}"
+                       href="{% url 'quizzes:list' %}">🧪 Квизы</a>
+                </li>
+            </ul>
+        </nav>
 
-<footer class="border-top py-4 text-center text-muted small">
+        <main class="col-md-9 col-lg-10 py-4 px-4">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+
+<footer class="border-top py-3 text-center text-muted small">
     Технологии программирования © 2026
 </footer>
 

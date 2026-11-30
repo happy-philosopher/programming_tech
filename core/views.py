@@ -1,4 +1,5 @@
 from datetime import date
+from quizzes.models import Quiz
 
 from django.views.generic import TemplateView
 
@@ -28,6 +29,7 @@ class HomeView(TemplateView):
         context["latest_articles"] = Article.objects.order_by("-created_at")[:2]
         context["latest_cheatsheets"] = CheatSheet.objects.order_by("-created_at")[:2]
         context["latest_comparisons"] = Comparison.objects.order_by("-created_at")[:2]
+        context["latest_quizzes"] = Quiz.objects.select_related("term").order_by("term__title")
         context["term_count"] = Term.objects.count()
         context["article_count"] = Article.objects.count()
         return context

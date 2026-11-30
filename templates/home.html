@@ -82,5 +82,21 @@
             </div>
         </div>
     </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Квизы</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for quiz in latest_quizzes %}
+                    <li class="py-1 border-bottom">
+                        <a href="{% url 'quizzes:term_quiz' quiz.term.slug %}">{{ quiz.title }}</a>
+                    </li>
+                    {% empty %}
+                    <li class="text-muted">Квизов пока нет.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
