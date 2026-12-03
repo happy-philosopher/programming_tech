@@ -20,6 +20,7 @@ class Comparison(TimeStampedModel):
         help_text='Например: [["Тип", "Сайт «под ключ»", "API-сервис"]]',
     )
     slug = models.SlugField("Адрес", max_length=270, unique=True, blank=True)
+    is_published = models.BooleanField("Опубликовано", default=True)
 
     class Meta:
         verbose_name = "Сравнение"

@@ -16,6 +16,13 @@
     {% for tag in term.tags.all %}<span class="badge bg-light text-dark border">{{ tag.name }}</span>{% endfor %}
 </p>
 
+{% if term.image %}
+    <img src="{{ term.image.url }}" class="img-fluid rounded mb-3" alt="{{ term.title }}">
+{% endif %}
+{% if not term.is_published %}
+    <span class="badge bg-warning text-dark mb-2">Черновик — виден только вам</span>
+{% endif %}
+
 <div class="card mb-3">
     <div class="card-body">
         <h2 class="h5">Что это такое</h2>

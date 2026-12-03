@@ -9,6 +9,8 @@ class Article(TimeStampedModel):
     body = models.TextField("Текст статьи (Markdown)")
     tags = models.ManyToManyField("core.Tag", verbose_name="Теги", blank=True)
     slug = models.SlugField("Адрес", max_length=270, unique=True, blank=True)
+    image = models.ImageField("Изображение", upload_to="articles/", blank=True)
+    is_published = models.BooleanField("Опубликовано", default=True)
 
     class Meta:
         verbose_name = "Статья"

@@ -9,6 +9,9 @@
 </nav>
 <h1 class="h2">{{ article.title }}</h1>
 <p class="lead text-muted">{{ article.lead }}</p>
+{% if article.image %}
+    <img src="{{ article.image.url }}" class="img-fluid rounded mb-3" alt="{{ article.title }}">
+{% endif %}
 <div class="article-body">
     {{ article.body_html|safe }}
 </div>

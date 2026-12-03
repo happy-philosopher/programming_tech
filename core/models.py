@@ -52,3 +52,11 @@ class Tag(TimeStampedModel):
         if not self.slug:
             self.slug = generate_unique_slug(Tag, self.name, self)
         super().save(*args, **kwargs)
+
+
+def published_for_user(queryset, user):
+    """Черновики (is_published=False) видит только администратор."""
+    if user.is_staff:
+        return queryset
+    return queryset.filter(is_published=True)
+

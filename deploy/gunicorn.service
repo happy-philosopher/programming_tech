@@ -1,0 +1,21 @@
+[Unit]
+Description=Gunicorn daemon for techdiary (Django)
+After=network.target
+Wants=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/techdiary
+EnvironmentFile=/srv/techdiary/.env
+ExecStart=/srv/techdiary/.venv/bin/gunicorn --config /srv/techdiary/deploy/gunicorn.conf.py config.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGQUIT
+TimeoutStopSec=10
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

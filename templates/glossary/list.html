@@ -3,6 +3,13 @@
 {% block content %}
 <h1 class="h3 mb-3">Глоссарий терминов и технологий</h1>
 
+<div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+    <span class="text-muted small">Выгрузить словарь:</span>
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'glossary:export' 'csv' %}">CSV</a>
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'glossary:export' 'json' %}">JSON</a>
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'glossary:export' 'pdf' %}">PDF</a>
+</div>
+
 <form class="row g-2 mb-4" method="get">
     <div class="col-md-5">
         <input type="search" name="q" value="{{ current_query }}" class="form-control"

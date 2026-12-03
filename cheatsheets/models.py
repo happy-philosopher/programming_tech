@@ -8,6 +8,7 @@ class CheatSheet(TimeStampedModel):
     intro = models.CharField("Короткое описание", max_length=300, blank=True)
     body = models.TextField("Содержимое (Markdown)")
     slug = models.SlugField("Адрес", max_length=270, unique=True, blank=True)
+    is_published = models.BooleanField("Опубликовано", default=True)
 
     class Meta:
         verbose_name = "Шпаргалка"

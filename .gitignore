@@ -7,7 +7,7 @@ temp/
 **/migrations/
 db.sqlite3
 staticfiles/
-
+media/
 mix_abc/
 
 *.pyc

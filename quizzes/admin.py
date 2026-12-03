@@ -16,7 +16,10 @@ class QuestionInline(admin.TabularInline):
 
 @admin.register(Quiz)
 class QuizAdmin(admin.ModelAdmin):
-    list_display = ("title", "term")
+    list_display = ("title", "term", "is_published")
+    list_editable = ("is_published",)
+    list_filter = ("is_published",)
+
     inlines = [QuestionInline]
 
 

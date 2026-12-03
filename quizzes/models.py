@@ -8,6 +8,7 @@ class Quiz(models.Model):
         Term, verbose_name="Термин", on_delete=models.CASCADE, related_name="quiz"
     )
     title = models.CharField("Заголовок квиза", max_length=250)
+    is_published = models.BooleanField("Опубликовано", default=True)
 
     class Meta:
         verbose_name = "Квиз"

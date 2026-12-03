@@ -5,15 +5,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Технологии программирования{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-<nav class="navbar navbar-expand navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="{% url 'core:home' %}">Технологии программирования</a>
-        <div class="navbar-nav">
-            <a class="nav-link" href="/admin/">Админка</a>
+<nav class="site-navbar">
+    <div class="container-fluid h-100 d-flex align-items-center">
+        <a class="brand d-flex align-items-center text-decoration-none" href="{% url 'core:home' %}">
+			<img src="{% static 'img/logo2.jpg' %}" class="brand-mark" alt="логотип">
+            <span class="brand-name">Технологии программирования</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center">
+            <a class="btn btn-sm btn-outline-primary rounded-pill px-3" href="/admin/">Админка</a>
         </div>
     </div>
 </nav>

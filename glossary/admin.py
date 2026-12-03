@@ -11,8 +11,9 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Term)
 class TermAdmin(admin.ModelAdmin):
-    list_display = ("title", "subtitle", "category", "difficulty", "created_at")
-    list_filter = ("difficulty", "category", "tags")
+    list_display = ("title", "subtitle", "category", "difficulty", "is_published", "created_at")
+    list_editable = ("is_published",)
+    list_filter = ("is_published", "difficulty", "category", "tags")
     search_fields = ("title", "definition", "explanation")
     prepopulated_fields = {"slug": ("title",)}
     filter_horizontal = ("tags",)
@@ -20,4 +21,5 @@ class TermAdmin(admin.ModelAdmin):
         (None, {"fields": ("title", "subtitle", "slug")}),
         ("Содержание", {"fields": ("definition", "explanation", "analogy")}),
         ("Классификация", {"fields": ("category", "difficulty", "tags")}),
+        ("Медиа и публикация", {"fields": ("image", "is_published")}),
     )

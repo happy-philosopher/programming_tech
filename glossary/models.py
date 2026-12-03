@@ -42,6 +42,8 @@ class Term(TimeStampedModel):
     )
     tags = models.ManyToManyField("core.Tag", verbose_name="Теги", blank=True)
     slug = models.SlugField("Адрес", max_length=220, unique=True, blank=True)
+    image = models.ImageField("Изображение", upload_to="terms/", blank=True)
+    is_published = models.BooleanField("Опубликовано", default=True)
 
     class Meta:
         verbose_name = "Термин"

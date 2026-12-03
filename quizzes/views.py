@@ -1,20 +1,28 @@
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, render
 
+from core.models import published_for_user
 from .models import Quiz
 
 
 def list_view(request):
     """Страница раздела «Квизы»: все квизы, отсортированные по термину."""
-    quizzes = Quiz.objects.select_related("term").annotate(question_count=Count("questions")).order_by("term__title")
+    quizzes = (
+        published_for_user(Quiz.objects, request.user)
+        .select_related("term")
+        .annotate(question_count=Count("questions"))
+        .order_by("term__title")
+    )
     return render(request, "quizzes/list.html", {"quizzes": quizzes})
 
 
 def quiz_view(request, term_slug):
-    quiz = get_object_or_404(
-        Quiz.objects.select_related("term").prefetch_related("questions__choices"),
-        term__slug=term_slug,
+    queryset = (
+        published_for_user(Quiz.objects, request.user)
+        .select_related("term")
+        .prefetch_related("questions__choices")
     )
+    quiz = get_object_or_404(queryset, term__slug=term_slug)
 
     if request.method == "POST":
         total = correct = 0

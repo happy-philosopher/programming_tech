@@ -1,9 +1,11 @@
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.views.generic import DetailView, ListView
+from django.http import Http404, HttpResponse
 
+from core.models import published_for_user
 from .models import Category, Term
-
+from . import export
 
 class TermListView(ListView):
     model = Term
@@ -16,6 +18,7 @@ class TermListView(ListView):
             .prefetch_related("tags")
             .order_by("title")
         )
+        queryset = published_for_user(queryset, self.request.user)
         query = self.request.GET.get("q", "").strip()
         if query:
             queryset = queryset.filter(
@@ -52,3 +55,31 @@ class TermDetailView(DetailView):
     template_name = "glossary/detail.html"
     context_object_name = "term"
     slug_field = "slug"
+
+    def get_queryset(self):
+        return published_for_user(
+            Term.objects.select_related("category").prefetch_related("tags"),
+            self.request.user,
+        )
+
+
+def export_terms(request, fmt):
+    """Выгрузка словаря терминов: CSV (для Excel), JSON и PDF."""
+    if fmt not in ("csv", "json", "pdf"):
+        raise Http404
+    terms = (
+        Term.objects.select_related("category")
+        .prefetch_related("tags")
+        .order_by("title")
+    )
+    if not request.user.is_staff:
+        terms = terms.filter(is_published=True)
+
+    builders = {"csv": ("text/csv; charset=utf-8", "glossary.csv"),
+                "json": ("application/json; charset=utf-8", "glossary.json"),
+                "pdf": ("application/pdf", "glossary.pdf")}
+    content_type, filename = builders[fmt]
+    data = {"csv": export.build_csv, "json": export.build_json, "pdf": export.build_pdf}[fmt](terms)
+    response = HttpResponse(data, content_type=content_type)
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return response
